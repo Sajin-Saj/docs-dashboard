@@ -1,0 +1,17 @@
+name: docs-dashboard
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Build-time switch: "true" = self-contained public demo, "false" = live mode using the URLs below.
+        NEXT_PUBLIC_DEMO_MODE: ${NEXT_PUBLIC_DEMO_MODE:-true}
+    container_name: docs-dashboard
+    environment:
+      INVOICE_API_URL: ${INVOICE_API_URL:-}
+      ASKDOCS_URL: ${ASKDOCS_URL:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
